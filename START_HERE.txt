@@ -1,0 +1,237 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║          DDoS SIMULATION IN SOFTWARE DEFINED NETWORK (SDN)                   ║
+║                    Setup Package for VMware Workstation                      ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 PACKAGE CONTENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ README_SDN_DDOS.md (11KB)           - Overview and introduction
+✓ VMWARE_SETUP_CHECKLIST.md (8.2KB)   - Step-by-step checklist
+✓ SDN_DDoS_SETUP_GUIDE.md (8.7KB)     - Detailed setup guide
+✓ QUICK_REFERENCE.md (5.1KB)          - Command reference card
+✓ install_sdn_ddos.sh (4.2KB)         - Automated installation script
+✓ cleanup_and_restart.sh (2.0KB)      - System cleanup script
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START - CHOOSE YOUR PATH
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PATH 1: BEGINNERS (Recommended)                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Step 1: Read the overview                                                 │
+│          → Open: README_SDN_DDOS.md                                         │
+│                                                                             │
+│  Step 2: Follow the interactive checklist                                  │
+│          → Open: VMWARE_SETUP_CHECKLIST.md                                 │
+│          → Check off each item as you complete it                          │
+│                                                                             │
+│  Step 3: Keep quick reference handy                                        │
+│          → Open: QUICK_REFERENCE.md                                         │
+│          → Use for commands and troubleshooting                            │
+│                                                                             │
+│  Estimated Time: 2 hours                                                   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PATH 2: EXPERIENCED USERS (Fast Track)                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Step 1: Create Ubuntu VM in VMware                                        │
+│          • 8GB RAM, 4 CPU cores, 40GB disk                                 │
+│          • Enable VT-x/AMD-V virtualization                                │
+│                                                                             │
+│  Step 2: Install Ubuntu 20.04 or 22.04 LTS                                 │
+│                                                                             │
+│  Step 3: Run automated installation                                        │
+│          → bash install_sdn_ddos.sh                                         │
+│                                                                             │
+│  Step 4: Start the simulation                                              │
+│          Terminal 1: sudo python3 tree_topology.py                         │
+│          Terminal 2: PYTHONPATH=. ryu/ryu/bin/ryu-manager main.py          │
+│                                                                             │
+│  Estimated Time: 1 hour                                                    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 WHAT YOU'LL BUILD
+═══════════════════════════════════════════════════════════════════════════════
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                    VMware Workstation                       │
+    │  ┌───────────────────────────────────────────────────────┐  │
+    │  │              Ubuntu Virtual Machine                   │  │
+    │  │                                                       │  │
+    │  │  ┌─────────────────────────────────────────────────┐ │  │
+    │  │  │           Mininet Network Simulator             │ │  │
+    │  │  │                                                 │ │  │
+    │  │  │   ┌──────┐    ┌──────┐    ┌──────┐            │ │  │
+    │  │  │   │ Host │────│Switch│────│ Host │            │ │  │
+    │  │  │   └──────┘    └──────┘    └──────┘            │ │  │
+    │  │  │                   │                            │ │  │
+    │  │  │                   │ OpenFlow                   │ │  │
+    │  │  │                   ▼                            │ │  │
+    │  │  │   ┌────────────────────────────────┐          │ │  │
+    │  │  │   │     Ryu SDN Controller         │          │ │  │
+    │  │  │   │  (with DRL DDoS Mitigation)    │          │ │  │
+    │  │  │   └────────────────────────────────┘          │ │  │
+    │  │  │                   │                            │ │  │
+    │  │  │                   ▼                            │ │  │
+    │  │  │   ┌────────────────────────────────┐          │ │  │
+    │  │  │   │  TensorFlow/Keras DRL Agent    │          │ │  │
+    │  │  │   └────────────────────────────────┘          │ │  │
+    │  │  └─────────────────────────────────────────────────┘ │  │
+    │  └───────────────────────────────────────────────────────┘  │
+    └─────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 SYSTEM REQUIREMENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Host Computer:
+  • VMware Workstation Pro 15+
+  • 16GB RAM (8GB minimum)
+  • 50GB free disk space
+  • Intel VT-x or AMD-V enabled
+
+Virtual Machine:
+  • Ubuntu 20.04 or 22.04 LTS
+  • 8GB RAM allocated (4GB minimum)
+  • 4 CPU cores (2 minimum)
+  • 40GB virtual disk
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENT GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────┬──────────────────────────────────────────────┐
+│ Document                     │ When to Use                                  │
+├──────────────────────────────┼──────────────────────────────────────────────┤
+│ README_SDN_DDOS.md           │ Overview and getting started                 │
+│ VMWARE_SETUP_CHECKLIST.md    │ First-time setup (step-by-step)              │
+│ SDN_DDoS_SETUP_GUIDE.md      │ Detailed explanations and troubleshooting    │
+│ QUICK_REFERENCE.md           │ Daily operations and commands                │
+│ install_sdn_ddos.sh          │ Automated installation                       │
+│ cleanup_and_restart.sh       │ System cleanup and maintenance               │
+└──────────────────────────────┴──────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 INSTALLATION PHASES
+═══════════════════════════════════════════════════════════════════════════════
+
+Phase 1: VMware Setup (30 min)
+  ✓ Create virtual machine
+  ✓ Install Ubuntu
+  ✓ Install VMware Tools
+  ✓ Update system
+
+Phase 2: Dependencies (30-40 min)
+  ✓ Install Mininet (SDN simulator)
+  ✓ Install Open vSwitch (virtual switch)
+  ✓ Install Ryu Controller (SDN controller)
+  ✓ Install TensorFlow/Keras (deep learning)
+  ✓ Clone project repository
+
+Phase 3: Testing (10 min)
+  ✓ Verify installations
+  ✓ Run test topology
+  ✓ Create snapshots
+
+Total Time: ~1.5-2 hours
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎮 RUNNING THE SIMULATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Terminal 1 - Start Network:
+  $ cd ~/SDN_DDoS_Simulation
+  $ sudo python3 tree_topology.py
+
+Terminal 2 - Start Controller:
+  $ cd ~/SDN_DDoS_Simulation
+  $ PYTHONPATH=. ryu/ryu/bin/ryu-manager main.py
+
+Cleanup:
+  $ bash cleanup_and_restart.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 COMMON ISSUES
+═══════════════════════════════════════════════════════════════════════════════
+
+Problem: "Address already in use"
+Solution: bash cleanup_and_restart.sh
+
+Problem: "Permission denied"
+Solution: Use sudo for Mininet commands
+
+Problem: "Module not found"
+Solution: export PYTHONPATH=$PYTHONPATH:~/SDN_DDoS_Simulation
+
+Problem: VM is slow
+Solution: Increase RAM to 8GB, CPU to 4 cores
+
+→ See QUICK_REFERENCE.md for more solutions
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 LEARNING RESOURCES
+═══════════════════════════════════════════════════════════════════════════════
+
+• Project: https://github.com/santhisenan/SDN_DDoS_Simulation
+• Mininet: http://mininet.org/
+• Ryu: https://ryu.readthedocs.io/
+• Open vSwitch: https://www.openvswitch.org/
+• TensorFlow: https://www.tensorflow.org/
+
+Research Paper:
+  "Deep Reinforcement Learning based Smart Mitigation of DDoS Flooding
+   in Software-Defined Networks" by Yandong Liu et al.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ SUCCESS CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+You'll know it's working when:
+  ✓ All verification commands pass
+  ✓ Mininet starts without errors
+  ✓ Ryu controller connects to switches
+  ✓ Network topology is created
+  ✓ No error messages in logs
+  ✓ Can run 'pingall' in Mininet CLI
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🆘 GETTING HELP
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Check QUICK_REFERENCE.md for common issues
+2. Review SDN_DDoS_SETUP_GUIDE.md for detailed info
+3. Search project issues on GitHub
+4. Post questions with detailed error messages
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 READY TO START?
+═══════════════════════════════════════════════════════════════════════════════
+
+→ Beginners: Open VMWARE_SETUP_CHECKLIST.md
+→ Experienced: Run install_sdn_ddos.sh after Ubuntu installation
+→ Questions: Read README_SDN_DDOS.md
+
+Good luck with your SDN DDoS Simulation project! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
